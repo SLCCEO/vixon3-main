@@ -1,7 +1,7 @@
 const streamerLogins = [
   'vexoncore',
   'testing10325',
-  'suoni_ttv',
+  'cosmic_limbo',
   'ladychaosvtuber',
   'chloepanzer',
   'skylord2098',
