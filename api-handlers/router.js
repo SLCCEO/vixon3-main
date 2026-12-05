@@ -1,6 +1,8 @@
 import discordStaff from './discord-staff.js';
+import calendar from './calendar.js';
 import health from './health.js';
 import hostTelemetry from './host-telemetry.js';
+import launchStatus from './launch-status.js';
 import patreon from './patreon.js';
 import socialStats from './social-stats.js';
 import twitch from './twitch.js';
@@ -9,6 +11,7 @@ import twitchLogin from './twitch-login.js';
 import twitchModerationCallback from './twitch/callback.js';
 import twitchModerationLogin from './twitch/login.js';
 import vexNodeCallback from './vex-node/callback.js';
+import vexNodeCalendar from './vex-node/calendar.js';
 import vexNodeDashboard from './vex-node/dashboard.js';
 import vexNodeEditorAccess from './vex-node/editor-access.js';
 import vexNodeEvidence from './vex-node/evidence.js';
@@ -19,9 +22,11 @@ import vexNodeRealtimeTool from './vex-node/realtime-tool.js';
 import vexNodeTwitchSync from './vex-node/twitch-sync.js';
 
 const apiHandlers = new Map([
+  ['calendar', calendar],
   ['discord-staff', discordStaff],
   ['health', health],
   ['host-telemetry', hostTelemetry],
+  ['launch/status', launchStatus],
   ['patreon', patreon],
   ['social-stats', socialStats],
   ['twitch', twitch],
@@ -30,6 +35,7 @@ const apiHandlers = new Map([
   ['twitch/callback', twitchModerationCallback],
   ['twitch/login', twitchModerationLogin],
   ['vex-node/callback', vexNodeCallback],
+  ['vex-node/calendar', vexNodeCalendar],
   ['vex-node/dashboard', vexNodeDashboard],
   ['vex-node/editor-access', vexNodeEditorAccess],
   ['vex-node/evidence', vexNodeEvidence],

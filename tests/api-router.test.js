@@ -4,9 +4,11 @@ import { getApiHandler, getApiRoutes, normalizeApiRoute } from '../api-handlers/
 import apiRouter from '../api/router.js';
 
 const expectedRoutes = [
+  'calendar',
   'discord-staff',
   'health',
   'host-telemetry',
+  'launch/status',
   'patreon',
   'social-stats',
   'twitch',
@@ -14,6 +16,7 @@ const expectedRoutes = [
   'twitch-login',
   'twitch/callback',
   'twitch/login',
+  'vex-node/calendar',
   'vex-node/callback',
   'vex-node/dashboard',
   'vex-node/editor-access',
@@ -25,7 +28,7 @@ const expectedRoutes = [
   'vex-node/twitch-sync',
 ];
 
-test('all existing API endpoints resolve through the shared router', () => {
+test('all API endpoints resolve through the shared router', () => {
   assert.deepEqual(getApiRoutes().sort(), expectedRoutes);
   for (const route of expectedRoutes) {
     assert.equal(typeof getApiHandler(route), 'function', `${route} should have a handler`);

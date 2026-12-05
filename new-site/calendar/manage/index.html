@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendar Manager — Vexon Studios</title>
+  <meta name="theme-color" content="#08090d">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body class="subpage">
+  <header class="nav-wrap">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="../../"><img src="../../../assets/images/vexon-studios-logo.png" alt=""><span><strong><b>VEXON</b> STUDIOS</strong><small>Calendar manager</small></span></a>
+      <a class="nav-live" href="../">Public calendar ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="subpage-hero shell">
+      <p class="eyebrow">Manager portal / Discord authorization</p>
+      <h1>Manage <em>Events</em></h1>
+    </section>
+    <section class="subpage-content shell">
+      <section class="manager-auth" id="managerAuth" hidden>
+        <p class="eyebrow">Restricted access</p>
+        <h2>Sign in with Discord</h2>
+        <p>Calendar management is limited to authorized Vexon Studios managers. Sign in with the Discord account assigned to the manager allowlist.</p>
+        <button class="button button-primary" id="signInButton" type="button">Continue with Discord</button>
+        <p class="manager-message" id="authMessage" aria-live="polite"></p>
+      </section>
+      <section id="managerApp" hidden>
+        <div class="manager-topline">
+          <p id="signedInUser">Loading manager session…</p>
+          <button class="button button-ghost" id="signOutButton" type="button">Sign out</button>
+        </div>
+        <div class="manager-layout">
+          <section class="manager-panel">
+            <h2 id="formTitle">Create event</h2>
+            <form class="manager-form" id="eventForm">
+              <input type="hidden" name="id">
+              <div class="manager-field full"><label for="eventTitle">Event title</label><input id="eventTitle" name="title" maxlength="160" required></div>
+              <div class="manager-field"><label for="eventCategory">Category</label><select id="eventCategory" name="category" required><option value="stream">Stream</option><option value="community">Community</option><option value="studio">Studio</option><option value="announcement">Announcement</option><option value="other">Other</option></select></div>
+              <div class="manager-field"><label for="eventTimezone">Event timezone</label><select id="eventTimezone" name="timezone"><option value="America/Los_Angeles">Pacific Time</option><option value="America/Denver">Mountain Time</option><option value="America/Chicago">Central Time</option><option value="America/New_York">Eastern Time</option><option value="UTC">UTC</option></select></div>
+              <div class="manager-field"><label for="eventStart">Starts</label><input id="eventStart" name="starts_at" type="datetime-local" required></div>
+              <div class="manager-field"><label for="eventEnd">Ends</label><input id="eventEnd" name="ends_at" type="datetime-local" required></div>
+              <div class="manager-field full"><label for="eventLocation">Location / platform</label><input id="eventLocation" name="location" maxlength="200" placeholder="Twitch, Discord, or venue"></div>
+              <div class="manager-field full"><label for="eventUrl">Event link (HTTPS)</label><input id="eventUrl" name="event_url" type="url" placeholder="https://"></div>
+              <div class="manager-field full"><label for="eventDescription">Description</label><textarea id="eventDescription" name="description" maxlength="2000"></textarea></div>
+              <label class="manager-check manager-field full"><input name="is_published" type="checkbox" checked> Publish this event on the public calendar</label>
+              <div class="manager-actions">
+                <button class="button button-primary" type="submit" id="saveEventButton">Save event</button>
+                <button class="button button-ghost" type="button" id="cancelEditButton" hidden>Cancel edit</button>
+              </div>
+            </form>
+            <p class="manager-message" id="formMessage" aria-live="polite"></p>
+          </section>
+          <aside class="manager-panel">
+            <h2>Scheduled events</h2>
+            <div class="manager-list" id="managerEvents"><p class="manager-message">Loading events…</p></div>
+          </aside>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer>
+    <div class="shell footer-inner">
+      <a class="brand" href="../../"><img src="../../../assets/images/vexon-studios-logo.png" alt=""><span><strong><b>VEXON</b> STUDIOS</strong></span></a>
+      <p>Manager access is logged to Discord identity.</p>
+      <a href="../../index.html">Countdown archive</a>
+    </div>
+  </footer>
+  <script src="manager.js"></script>
+</body>
+</html>
