@@ -203,7 +203,7 @@ eventForm.addEventListener("submit", async (event) => {
 cancelButton.addEventListener("click", resetForm);
 
 document.querySelector("#signInButton").addEventListener("click", () => {
-  window.location.assign(`/api/vex-node/login?return_to=${encodeURIComponent(managerPath)}`);
+  window.location.assign("/api/vex-node/login");
 });
 
 document.querySelector("#signOutButton").addEventListener("click", async () => {

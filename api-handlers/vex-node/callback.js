@@ -6,7 +6,11 @@ import {
   verifyDiscordRole,
 } from '../../lib/vex-node-auth.js';
 
-const redirectToNode = (response, status) => response.redirect(302, `/node?auth=${status}`);
+const CALENDAR_MANAGER_PATH = '/new-site/calendar/manage/';
+const redirectToCalendarManager = (response, status) => response.redirect(
+  302,
+  status ? `${CALENDAR_MANAGER_PATH}?auth=${status}` : CALENDAR_MANAGER_PATH,
+);
 
 export default async function handler(request, response) {
   response.setHeader('Cache-Control', 'no-store, max-age=0');
@@ -22,11 +26,11 @@ export default async function handler(request, response) {
   const state = query.get('state');
   if (!hasValidOAuthState(request, state)) {
     clearOAuthStateCookie(response);
-    return redirectToNode(response, 'failed');
+    return redirectToCalendarManager(response, 'failed');
   }
 
   clearOAuthStateCookie(response);
-  if (query.has('error') || !query.get('code')) return redirectToNode(response, 'failed');
+  if (query.has('error') || !query.get('code')) return redirectToCalendarManager(response, 'failed');
 
   try {
     const tokenResponse = await fetch('https://discord.com/api/v10/oauth2/token', {
@@ -44,7 +48,7 @@ export default async function handler(request, response) {
 
     if (!tokenResponse.ok) {
       console.error('VEX-NODE Discord token exchange failed:', tokenResponse.status);
-      return redirectToNode(response, 'failed');
+      return redirectToCalendarManager(response, 'failed');
     }
 
     const token = await tokenResponse.json();
@@ -55,7 +59,7 @@ export default async function handler(request, response) {
       token.expires_in <= 60
     ) {
       console.error('VEX-NODE Discord token response was incomplete');
-      return redirectToNode(response, 'failed');
+      return redirectToCalendarManager(response, 'failed');
     }
 
     const userResponse = await fetch('https://discord.com/api/v10/users/@me', {
@@ -64,19 +68,19 @@ export default async function handler(request, response) {
     });
     if (!userResponse.ok) {
       console.error('VEX-NODE Discord identity request failed:', userResponse.status);
-      return redirectToNode(response, 'failed');
+      return redirectToCalendarManager(response, 'failed');
     }
 
     const user = await userResponse.json();
     if (typeof user.id !== 'string' || typeof user.username !== 'string') {
       console.error('VEX-NODE Discord identity response was incomplete');
-      return redirectToNode(response, 'failed');
+      return redirectToCalendarManager(response, 'failed');
     }
 
     const membership = await verifyDiscordRole(token.access_token, config);
-    if (membership.expired) return redirectToNode(response, 'failed');
+    if (membership.expired) return redirectToCalendarManager(response, 'failed');
     if (!membership.authorized && !membership.editorAuthorized) {
-      return redirectToNode(response, 'denied');
+      return redirectToCalendarManager(response, 'denied');
     }
 
     const expiresAt = Date.now() + Math.min(60 * 60, token.expires_in - 60) * 1000;
@@ -88,9 +92,9 @@ export default async function handler(request, response) {
       expiresAt,
     }, config);
 
-    return response.redirect(302, '/node');
+    return redirectToCalendarManager(response);
   } catch (error) {
     console.error('VEX-NODE Discord callback failed:', error);
-    return redirectToNode(response, 'failed');
+    return redirectToCalendarManager(response, 'failed');
   }
 }
