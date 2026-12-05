@@ -39,7 +39,7 @@ async function syncTwitch() {
       status.title = "Live status details become available after the server-side Twitch sync is connected";
     }
 
-    const creators = streamers.filter((item) => item.login !== "vexoncore").slice(0, 2);
+    const creators = streamers.filter((item) => item.login !== "vexoncore");
     const grid = document.querySelector("#creatorGrid");
     if (!grid) return;
     creators.forEach((creator) => {
