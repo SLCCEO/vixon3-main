@@ -7,6 +7,7 @@ const config = {
   guildId: 'guild-id',
   allowedRoleIds: ['staff-role'],
   editorRoleIds: ['editor-role'],
+  calendarManagerRoleIds: ['calendar-manager-role'],
 };
 
 afterEach(() => {
@@ -25,6 +26,7 @@ test('editor role grants editor access without staff dashboard access', async ()
   assert.deepEqual(await verifyRoles(['editor-role']), {
     authorized: false,
     editorAuthorized: true,
+    calendarManagerAuthorized: false,
     expired: false,
   });
 });
@@ -33,6 +35,7 @@ test('staff role access does not implicitly grant editor access', async () => {
   assert.deepEqual(await verifyRoles(['staff-role']), {
     authorized: true,
     editorAuthorized: false,
+    calendarManagerAuthorized: false,
     expired: false,
   });
 });
@@ -41,6 +44,16 @@ test('unlisted roles grant neither staff nor editor access', async () => {
   assert.deepEqual(await verifyRoles(['unlisted-role']), {
     authorized: false,
     editorAuthorized: false,
+    calendarManagerAuthorized: false,
+    expired: false,
+  });
+});
+
+test('calendar manager role grants manager access without staff or editor access', async () => {
+  assert.deepEqual(await verifyRoles(['calendar-manager-role']), {
+    authorized: false,
+    editorAuthorized: false,
+    calendarManagerAuthorized: true,
     expired: false,
   });
 });

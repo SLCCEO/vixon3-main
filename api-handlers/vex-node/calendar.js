@@ -1,4 +1,4 @@
-import { getRealtimeUserAccess } from '../../lib/realtime-access.js';
+import { getCalendarManagerAccess } from '../../lib/realtime-access.js';
 import { isCalendarEventId, normalizeCalendarEvent } from '../../lib/calendar-events.js';
 import { requireVexNodeAccess } from '../../lib/vex-node-access.js';
 
@@ -36,12 +36,15 @@ const supabaseRequest = (url, key, options = {}) => fetch(url, {
 });
 
 const verifyManager = async (request, response) => {
-  const access = await requireVexNodeAccess(request, response);
+  const access = await requireVexNodeAccess(request, response, { allowCalendarManagerRole: true });
   if (!access) return null;
 
   let managerAccess;
   try {
-    managerAccess = getRealtimeUserAccess(access.session.userId).planner;
+    managerAccess = getCalendarManagerAccess(
+      access.session.userId,
+      access.membership.calendarManagerAuthorized,
+    );
   } catch (error) {
     console.error('VEX-NODE calendar manager allowlist is invalid:', error);
     respondWithError(response, 503, 'Calendar manager access is misconfigured');

@@ -16,7 +16,7 @@ WEBSITE_TIMEZONE=America/Los_Angeles
 WEBSITE_MAINTENANCE_MODE=false
 ```
 
-The existing API integrations also require their respective server-side settings, including Discord OAuth and role IDs, `VEX_NODE_PLANNER_USER_IDS`, `VEX_NODE_SESSION_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and any Twitch, Patreon, social-statistics, telemetry, or Gemini credentials for features that will remain enabled. Do not prefix secrets with `VITE_`.
+The existing API integrations also require their respective server-side settings, including Discord OAuth and role IDs, `VEX_NODE_CALENDAR_MANAGER_ROLE_IDS` (comma-separated Discord role IDs for calendar managers), `VEX_NODE_PLANNER_USER_IDS` (comma-separated Discord user IDs for planner access), `VEX_NODE_SESSION_SECRET`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and any Twitch, Patreon, social-statistics, telemetry, or Gemini credentials for features that will remain enabled. Do not prefix secrets with `VITE_`.
 
 Set `VEX_NODE_DISCORD_REDIRECT_URI` to the deployed origin's `/api/vex-node/callback` URL and register the same callback URL in Discord. Apply all SQL migrations in `supabase/migrations/` to the Supabase project; this includes the calendar-events migration.
 

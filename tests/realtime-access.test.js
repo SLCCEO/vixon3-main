@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { after, beforeEach, test } from 'node:test';
-import { getRealtimeUserAccess } from '../lib/realtime-access.js';
+import { getCalendarManagerAccess, getRealtimeUserAccess } from '../lib/realtime-access.js';
 
 const allowlistVariables = ['VEX_NODE_PLANNER_USER_IDS', 'VEX_NODE_TECH_OPS_USER_IDS'];
 const originalValues = new Map(allowlistVariables.map((name) => [name, process.env[name]]));
@@ -40,4 +40,24 @@ test('missing assistant allowlists deny access', () => {
 test('malformed Discord user IDs are rejected', () => {
   process.env.VEX_NODE_PLANNER_USER_IDS = 'not-a-discord-id';
   assert.throws(() => getRealtimeUserAccess('11111111111111111'), /VEX_NODE_PLANNER_USER_IDS/);
+});
+
+test('calendar manager roles grant access without a planner user allowlist', () => {
+  assert.deepEqual(getCalendarManagerAccess('11111111111111111', true), {
+    configured: true,
+    allowed: true,
+  });
+});
+
+test('calendar manager access preserves planner user allowlists', () => {
+  process.env.VEX_NODE_PLANNER_USER_IDS = '11111111111111111';
+
+  assert.deepEqual(getCalendarManagerAccess('11111111111111111', false), {
+    configured: true,
+    allowed: true,
+  });
+  assert.deepEqual(getCalendarManagerAccess('22222222222222222', false), {
+    configured: true,
+    allowed: false,
+  });
 });

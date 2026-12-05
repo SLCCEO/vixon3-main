@@ -79,7 +79,11 @@ export default async function handler(request, response) {
 
     const membership = await verifyDiscordRole(token.access_token, config);
     if (membership.expired) return redirectToCalendarManager(response, 'failed');
-    if (!membership.authorized && !membership.editorAuthorized) {
+    if (
+      !membership.authorized &&
+      !membership.editorAuthorized &&
+      !membership.calendarManagerAuthorized
+    ) {
       return redirectToCalendarManager(response, 'denied');
     }
 
